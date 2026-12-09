@@ -1,0 +1,45 @@
+# ---- Vivado 工程生成目录（可由工程文件重新生成，不入库） ----
+cpu/cpu.cache/
+cpu/cpu.hw/
+cpu/cpu.runs/
+cpu/cpu.sim/
+cpu/cpu.ip_user_files/
+cpu/.Xil/
+cpu/*.backup.*
+cpu/*.jou
+cpu/*.log
+
+# ---- IP 输出产物（由 dist_mem_im.xci 重新生成） ----
+cpu/cpu.srcs/sources_1/ip/dist_mem_im/sim/
+cpu/cpu.srcs/sources_1/ip/dist_mem_im/synth/
+cpu/cpu.srcs/sources_1/ip/dist_mem_im/simulation/
+cpu/cpu.srcs/sources_1/ip/dist_mem_im/hdl/
+cpu/cpu.srcs/sources_1/ip/dist_mem_im/doc/
+cpu/cpu.srcs/sources_1/ip/dist_mem_im/*.dcp
+cpu/cpu.srcs/sources_1/ip/dist_mem_im/*_sim_netlist.*
+cpu/cpu.srcs/sources_1/ip/dist_mem_im/*.veo
+cpu/cpu.srcs/sources_1/ip/dist_mem_im/*.vho
+
+# ---- 综合 / 实现产物 ----
+*.bit
+*.dcp
+*.dcp.txt
+*.rpt
+*.pb
+*.wdb
+*.wcfg
+*.str
+*.vdi
+*.ltx
+
+# ---- 不随仓库分发的第三方材料与空占位文件 ----
+2026计组课间实验指导手册*.docx
+test.coe
+
+# ---- 系统与编辑器 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+.vscode/
+.idea/
