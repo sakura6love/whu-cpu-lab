@@ -1,0 +1,9 @@
+# Verilog 源文件统一处理
+#
+# 本仓库的 .v 文件在 Git 中一律以 UTF-8 存储（GitHub / 网页端可直接正确显示中文注释），
+# 但检出到工作区时会自动转换回 GB18030，以匹配 Vivado 2018.3 与 Windows 记事本等
+# 中文环境下的默认编码习惯——本地编辑时中文注释不会乱码。
+#
+# 注意：请保持 .gitattributes 与本规则存在，否则本地与远端会出现编码差异。
+*.v     working-tree-encoding=GB18030
+*.vh    working-tree-encoding=GB18030
