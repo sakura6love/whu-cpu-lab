@@ -46,7 +46,7 @@ module CTRL(
     wire i_sh  = stype & (Funct3 == 3'b001);
     wire i_sw  = stype & (Funct3 == 3'b010);
 
-    // B-type (6种条件分支全部支持！)
+    // B-type 
     wire i_beq  = btype & (Funct3 == 3'b000);
     wire i_bne  = btype & (Funct3 == 3'b001);
     wire i_blt  = btype & (Funct3 == 3'b100);
@@ -68,7 +68,7 @@ module CTRL(
                    (btype)                   ? `EXT_CTRL_BTYPE :
                    (stype)                   ? `EXT_CTRL_STYPE : `EXT_CTRL_ITYPE;
 
-    // DMType (严格对齐手册第38页公式)
+    // DMType 
     assign DMType[2] = i_lbu;
     assign DMType[1] = i_lb | i_sb | i_lhu;
     assign DMType[0] = i_lh | i_sh | i_lb | i_sb;

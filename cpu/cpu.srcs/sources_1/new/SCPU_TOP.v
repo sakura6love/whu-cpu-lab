@@ -27,10 +27,27 @@ module SCPU_TOP #(
     wire [1:0]  WDSel;
 
     // 3. PC 与 NPC
+    // 根据 SW[4:2] 选择复位起跑段（对应原版 test_all.coe 准确地址）
+    reg [31:0] start_pc;
+    always @(*) begin
+        case (sw_i[4:2])
+            3'b000:  start_pc = 32'h0000_0300; // 默认：JAL 段 
+            3'b001:  start_pc = 32'h0000_037C; // SW[2]=1：JALR 段 
+            3'b010:  start_pc = 32'h0000_0000; // SW[3]=1：BEQ 段
+            3'b011:  start_pc = 32'h0000_0080; // SW[3:2]=11：BNE 段
+            3'b100:  start_pc = 32'h0000_0100; // SW[4]=1：BLT 段
+            3'b101:  start_pc = 32'h0000_0180; // BGE 段
+            3'b110:  start_pc = 32'h0000_0200; // BLTU 段
+            3'b111:  start_pc = 32'h0000_0280; // BGEU 段
+            default: start_pc = 32'h0000_0300;
+        endcase
+    end
+
     PC U_PC(
         .clk(Clk_CPU),
         .rstn(rstn),
-        .pause(sw_i[1]),     // SW[1]=1 调试模式冻结PC，方便看寄存器
+        .pause(sw_i[1]),
+        .start_pc(start_pc), 
         .NPC(NPC),
         .PC(PC)
     );
@@ -45,9 +62,8 @@ module SCPU_TOP #(
     );
 
     // 4. ROM (dist_mem_im)
-    // 注意：如果ROM Depth=64，接PC[7:2]；如果装277条全指令集Depth=512，改成PC[10:2]！
     dist_mem_im U_IM(
-        .a(PC[7:2]),
+        .a(PC[10:2]),
         .spo(instr)
     );
 
